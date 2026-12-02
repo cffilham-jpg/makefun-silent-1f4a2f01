@@ -55,7 +55,10 @@ function showError(message) {
   document.title = 'ERROR';
 }
 
-window.addEventListener('error', (event) => showError(event.message || 'Unknown browser error'));
+window.onerror = (message) => {
+  showError(String(message || 'Unknown browser error'));
+  return false;
+};
 window.addEventListener('unhandledrejection', (event) => {
   const reason = event.reason;
   showError(reason && reason.message ? reason.message : String(reason));

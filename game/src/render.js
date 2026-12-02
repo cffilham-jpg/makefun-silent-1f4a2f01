@@ -16,7 +16,7 @@ function soundButton(audioOn) {
   return '<button class="button button-quiet sound-toggle" data-action="toggle-audio" aria-label="Toggle sound, currently ' + label.toLowerCase() + '"><span aria-hidden="true">' + icon + '</span> <span id="audio-label">' + label + '</span></button>';
 }
 
-function titleScreen(root, bestScore, audioOn) {
+function titleScreen(root, bestScore) {
   const best = bestScore > 0 ? '<span class="best-badge">BEST ' + safe(bestScore.toLocaleString()) + '</span>' : '<span class="edition">THE QUIET LETTER CLUB</span>';
   const html = `
     <div class="shell screen-title">
@@ -45,7 +45,6 @@ function titleScreen(root, bestScore, audioOn) {
           <p class="control-note">Click a tile · ← → or A/D to move · Enter / Space to lock · 1–9 pick directly · M toggles sound</p>
         </section>
       </section>
-      <div class="sr-only">${soundButton(audioOn)}</div>
     </div>`;
   root.innerHTML = html;
 }
@@ -157,7 +156,7 @@ function endScreen(root, state, bestScore, audioOn) {
 }
 
 export function render(root, state, bestScore = 0, audioOn = true) {
-  if (state.screen === 'title') titleScreen(root, bestScore, audioOn);
+  if (state.screen === 'title') titleScreen(root, bestScore);
   else if (state.screen === 'play') playScreen(root, state, audioOn);
   else endScreen(root, state, bestScore, audioOn);
 }
